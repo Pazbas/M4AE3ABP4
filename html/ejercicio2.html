@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 2</title>
+
+
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+    rel="stylesheet">
+
+  <style>
+   body {
+      background-image: url('/assets/img/back.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+  .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="container">
+    <div class="card shadow">
+      <div class="card-header bg-info text-white text-center">
+        <h3>Encontrar el número mayor en un arreglo</h3>
+      </div>
+
+      <div class="card-body">
+        <p>Ingresa <strong>10 números</strong> separados por comas (,):</p>
+        <input type="text" id="entrada" class="form-control mb-3" placeholder="Ejemplo: 3,7,2,9,5,1,8,6,4,10">
+
+        <div class="text-center">
+          <button class="btn btn-info" onclick="obtenerMayor()">Encontrar</button>
+        </div>
+
+        <hr>
+
+        <h5>Resultado:</h5>
+        <div id="resultado" class="alert alert-info"></div>
+      </div>
+
+      <div class="card-footer text-center text-muted">
+      
+      </div>
+    </div>
+    <br>
+    <br>
+         <a href="/index.html">
+          <button class="btn btn-info">Atrás</button></a>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+ 
+    function obtenerMayor() {
+      const entrada = document.getElementById('entrada').value.trim();
+      const resultado = document.getElementById('resultado');
+
+      if (!entrada) {
+        resultado.className = "alert alert-warning";
+        resultado.textContent = "Por favor, ingresa los números separados por comas.";
+        return;
+      }
+
+   
+      const arreglo = entrada.split(',').map(num => parseFloat(num.trim()));
+
+   
+      if (arreglo.length !== 10 || arreglo.some(isNaN)) {
+        resultado.className = "alert alert-danger";
+        resultado.textContent = "❌ Debes ingresar 10 números válidos.";
+        return;
+      }
+
+     
+      const mayor = Math.max(...arreglo);
+
+      resultado.className = "alert alert-success";
+      resultado.textContent = ` El mayor número del arreglo es: ${mayor}`;
+    }
+  </script>
+</body>
+</html>

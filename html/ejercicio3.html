@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejercicio 3</title>
+
+ 
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
+    rel="stylesheet">
+
+  <style>
+body {
+      background-image: url('/assets/img/back.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+  .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card shadow">
+      <div class="card-header bg-info text-white text-center">
+        <h3>Obtener día de la semana</h3>
+      </div>
+
+      <div class="card-body">
+        <p>Ingresa un número del <strong>1 al 7</strong> para obtener el día correspondiente:</p>
+
+        <div class="input-group mb-3">
+          <input type="number" id="numeroDia" class="form-control" placeholder="" min="1" max="7">
+          <button class="btn btn-info" onclick="obtenerDia()">Click aquí</button>
+        </div>
+
+        <h5>Resultado:</h5>
+        <div id="resultado" class="alert alert-info"></div>
+      </div>
+
+      <div class="card-footer text-center text-muted">
+       
+      </div>
+    </div>
+    <br>
+    <br>
+         <a href="/index.html">
+          <button class="btn btn-info">Atrás</button></a>
+  </div>
+
+  
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    
+    const diasSemana = [
+      "Lunes",
+      "Martes",
+      "Miércoles",
+      "Jueves",
+      "Viernes",
+      "Sábado",
+      "Domingo"
+    ];
+
+    
+    function obtenerDia() {
+      const numero = parseInt(document.getElementById('numeroDia').value);
+      const resultado = document.getElementById('resultado');
+
+      if (isNaN(numero) || numero < 1 || numero > 7) {
+        resultado.className = "alert alert-danger";
+        resultado.textContent = "⚠️ Por favor, ingresa un número válido entre 1 y 7.";
+        return;
+      }
+
+      
+      const dia = diasSemana[numero - 1];
+
+      resultado.className = "alert alert-success";
+      resultado.textContent = ` El día número ${numero} es: ${dia}`;
+    }
+  </script>
+</body>
+</html>
